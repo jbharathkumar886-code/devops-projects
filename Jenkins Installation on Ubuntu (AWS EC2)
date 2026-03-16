@@ -1,0 +1,41 @@
+# Jenkins Installation on Ubuntu
+
+## Step 1 – Update System
+
+```bash
+sudo apt update
+```
+
+## Step 2 – Install Java
+
+```bash
+sudo apt install fontconfig openjdk-21-jre -y
+```
+
+Check Java version
+
+```bash
+java -version
+```
+
+## Step 3 – Add Jenkins Repository Key
+
+```bash
+sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
+https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+```
+
+## Step 4 – Add Jenkins Repository
+
+```bash
+echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] \
+https://pkg.jenkins.io/debian-stable binary/" | sudo tee \
+/etc/apt/sources.list.d/jenkins.list > /dev/null
+```
+
+## Step 5 – Install Jenkins
+
+```bash
+sudo apt update
+sudo apt install jenkins -y
+```
